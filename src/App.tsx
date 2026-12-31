@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { type ReactElement } from 'react';
 import "./App.scss";
 import { Helmet } from "react-helmet";
 const App=({}):ReactElement=>{

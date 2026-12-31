@@ -1,15 +1,13 @@
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import babel from '@rolldown/plugin-babel'
 import { defineConfig } from 'vite'
+import { viteSingleFile } from "vite-plugin-singlefile";
 
-// https://vite.dev/config/
 export default defineConfig({
-  devtools: {
-    // Remove this `apply` property to enable devtools for build as well
-    apply: 'serve',
-  },
-  plugins: [
+  devtools:{apply:'serve',},
+  plugins:[
     react(),
-    babel({ presets: [reactCompilerPreset()] })
+    babel({presets:[reactCompilerPreset()]}),
+    viteSingleFile(),
   ],
 })
