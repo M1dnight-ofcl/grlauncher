@@ -1,0 +1,153 @@
+@use "../Theme.scss";
+$iconSize:5rem;
+.TabRoot {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  height: 100%;
+  width: 100%;
+  z-index: 20;
+}
+.TabSidebar {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 50%;
+  left: 0%;
+  translate: 0 -50%;
+  background: Theme.$bg2;
+  height: 100%;
+  width: $iconSize;
+  z-index: 25;
+  transition: .15s;
+  transition-timing-function: ease-out;
+  border-right: Theme.$border !important;
+  .TabButton {
+    width: 100%;
+    height: $iconSize;
+    transition: .25s;
+    transition-timing-function: ease-out;
+    border: none;
+    background: none;
+    border-bottom: Theme.$border !important;
+    .icon {
+      display: block !important;
+      position: absolute !important;
+      left: 0%;
+      top: 50%;
+      translate: 0 -50%;
+      height: 100% !important;
+      aspect-ratio: 1 / 1;
+      background-position: 0% center !important;
+      background-size: contain !important;
+      background-repeat: no-repeat !important;
+    }
+    .title {
+      display: flex !important;
+      height: 100%;
+      width: calc(100% - $iconSize);
+      position: absolute !important;
+      // right: 0%;
+      left: $iconSize;
+      top: 50%;
+      translate: 0% -50%;
+      opacity: 0;
+      color: Theme.$h1;
+      justify-content: center;
+      align-items: center;
+      transition: .15s;
+      font-size: 1rem;
+      line-height: .8;
+      padding: 0 .75rem !important;
+      user-select: none;
+    }
+    &.logo{
+      background: Theme.$bg4;
+      .icon{background-image:url("/logosqr.png")!important;}
+      .title{
+        font-size:1.5rem !important;
+        font-weight: 500;
+      }
+    }
+  }
+  &:hover {
+    width: 15rem;
+    & > .TabButton {
+      .title{
+        transition-delay: .05s;
+        opacity: 1 !important;
+      }
+      
+    }
+  }
+}
+.Indicator {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  translate: 50% 0;
+  top: var(--active-tab-top);
+  height: var(--active-tab-height);
+  height: 100%;
+  transition-property: translate, width;
+  transition-duration: 150ms;
+  transition-timing-function: ease-in-out;
+  background-color: white;
+}
+
+.PanelViewport {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-height: 8rem;
+  border-inline: 1px solid oklch(14.5% 0 0deg);
+  border-block: 1px solid oklch(14.5% 0 0deg);
+
+  @media (prefers-color-scheme: dark) {
+    border-inline: 1px solid white;
+    border-block: 1px solid white;
+  }
+}
+
+.Panel {
+  box-sizing: border-box;
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem;
+
+  outline: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: center;
+  color: oklch(14.5% 0 0deg);
+  background-color: white;
+
+  @media (prefers-color-scheme: dark) {
+    color: white;
+    background-color: oklch(14.5% 0 0deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid oklch(14.5% 0 0deg);
+    outline-offset: -1px;
+    z-index: 1;
+
+    @media (prefers-color-scheme: dark) {
+      outline-color: white;
+    }
+  }
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.Paragraph {
+  margin: 0;
+}

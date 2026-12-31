@@ -1,6 +1,8 @@
 import { type ReactElement } from 'react';
 import "./App.scss";
+import { Tabs } from '@base-ui/react/tabs';
 import { Helmet } from "react-helmet";
+import { motion } from 'motion/react';
 const App=({}):ReactElement=>{
   return<>
     <Helmet>
@@ -9,6 +11,22 @@ const App=({}):ReactElement=>{
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
       {/* <link rel="icon" type="image/svg+xml" href="/favicon.svg"/> */}
     </Helmet>
+    <Tabs.Root className="TabRoot" defaultValue={"home"}>
+      <Tabs.List className="TabSidebar">
+        <motion.div className="TabButton logo">
+          <motion.span className='icon'></motion.span>
+          <motion.span className='title'>Gravrust Launcher</motion.span>
+        </motion.div>
+        <Tabs.Tab className="TabButton" value="home">
+          <motion.span className='icon'></motion.span>
+          <motion.span className='title'></motion.span>
+        </Tabs.Tab>
+        <Tabs.Indicator/>
+      </Tabs.List>
+      <Tabs.Panel className="TabPanel" value="home">
+
+      </Tabs.Panel>
+    </Tabs.Root>
   </>;
 };
 export default App;
