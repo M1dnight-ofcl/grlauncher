@@ -12,7 +12,7 @@ const App=({}):ReactElement=>{
       <meta charSet="utf-8"/>
       <title>pkSmp launcher</title>
       <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-      {/* <link rel="icon" type="image/svg+xml" href="/favicon.svg"/> */}
+      <link rel="icon" type="image/svg+xml" href="/logo.png"/>
     </Helmet>
     <Tabs.Root className="TabRoot" defaultValue={"home"}>
       <Tabs.List className="TabSidebar">
