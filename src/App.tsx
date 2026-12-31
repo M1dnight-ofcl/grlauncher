@@ -3,6 +3,9 @@ import "./App.scss";
 import { Tabs } from '@base-ui/react/tabs';
 import { Helmet } from "react-helmet";
 import { motion } from 'motion/react';
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
+import { faHome, faHomeAlt } from "@fortawesome/free-solid-svg-icons"
+import { Background } from './components/Background';
 const App=({}):ReactElement=>{
   return<>
     <Helmet>
@@ -18,8 +21,10 @@ const App=({}):ReactElement=>{
           <motion.span className='title'>Gravrust Launcher</motion.span>
         </motion.div>
         <Tabs.Tab className="TabButton" value="home">
-          <motion.span className='icon'></motion.span>
-          <motion.span className='title'></motion.span>
+          <motion.span className='icon'>
+            <FontAwesomeIcon className='fai' icon={faHomeAlt} />
+          </motion.span>
+          <motion.span className='title'>Home</motion.span>
         </Tabs.Tab>
         <Tabs.Indicator/>
       </Tabs.List>
@@ -27,6 +32,7 @@ const App=({}):ReactElement=>{
 
       </Tabs.Panel>
     </Tabs.Root>
+    <Background/>
   </>;
 };
 export default App;

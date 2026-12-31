@@ -1,0 +1,12 @@
+.background {
+  height: 100%;
+  width: 100%;
+  z-index: -1 !important;
+  position: fixed !important;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}

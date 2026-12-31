@@ -7,7 +7,9 @@ $iconSize:5rem;
   translate: -50% -50%;
   height: 100%;
   width: 100%;
-  z-index: 20;
+  z-index: 20 !important;
+  background: rgba(Theme.$bg1,.75);
+  backdrop-filter: blur(12px);
 }
 .TabSidebar {
   display: flex;
@@ -16,23 +18,26 @@ $iconSize:5rem;
   top: 50%;
   left: 0%;
   translate: 0 -50%;
-  background: Theme.$bg2;
+  background: rgba(Theme.$bg2,.8);
   height: 100%;
   width: $iconSize;
-  z-index: 25;
-  transition: .15s;
+  transition: 150ms;
   transition-timing-function: ease-out;
   border-right: Theme.$border !important;
   .TabButton {
     width: 100%;
     height: $iconSize;
-    transition: .25s;
+    transition: 250ms;
     transition-timing-function: ease-out;
     border: none;
     background: none;
     border-bottom: Theme.$border !important;
+    &:hover{
+      background: Theme.$bg2;
+      filter: brightness(125%);
+    }
     .icon {
-      display: block !important;
+      display: flex !important;
       position: absolute !important;
       left: 0%;
       top: 50%;
@@ -42,6 +47,14 @@ $iconSize:5rem;
       background-position: 0% center !important;
       background-size: contain !important;
       background-repeat: no-repeat !important;
+      transition: 100ms;
+      border-right: rgba(Theme.$borderColor,0) 1px solid;
+      justify-content: center;
+      align-items: center;
+      .fai {
+        font-size: 2.5rem;
+        color: Theme.$p2;
+      }
     }
     .title {
       display: flex !important;
@@ -54,10 +67,11 @@ $iconSize:5rem;
       translate: 0% -50%;
       opacity: 0;
       color: Theme.$h1;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: center;
-      transition: .15s;
-      font-size: 1rem;
+      transition: 150ms;
+      font-size:1.5rem !important;
+      font-weight: 500;
       line-height: .8;
       padding: 0 .75rem !important;
       user-select: none;
@@ -65,15 +79,15 @@ $iconSize:5rem;
     &.logo{
       background: Theme.$bg4;
       .icon{background-image:url("/logosqr.png")!important;}
-      .title{
-        font-size:1.5rem !important;
-        font-weight: 500;
-      }
     }
   }
   &:hover {
     width: 15rem;
     & > .TabButton {
+      .icon {
+        background: Theme.$bg3;
+        border-right: Theme.$borderColor 1px solid !important;
+      }
       .title{
         transition-delay: .05s;
         opacity: 1 !important;
