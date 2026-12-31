@@ -1,2 +1,2 @@
 import { atom } from "jotai";
-export const backgroundAtom=atom<string|Blob|null>(`/backgrounds/${Math.floor(Math.random()*18)+1}.png`);
+export const backgroundAtom=atom<string|Blob|null>(`/backgrounds/${Math.floor(Math.random()*17)+1}.png`);
