@@ -1,5 +1,6 @@
 @use "../Theme.scss";
 $iconSize:5rem;
+$uncollapsedWidth:15rem;
 .TabRoot {
   position: fixed;
   top: 50%;
@@ -8,7 +9,7 @@ $iconSize:5rem;
   height: 100%;
   width: 100%;
   z-index: 20 !important;
-  background: rgba(Theme.$bg1,.75);
+  background: rgba(Theme.$bg1,.85);
 }
 .TabSidebar {
   display: flex;
@@ -83,7 +84,7 @@ $iconSize:5rem;
     }
   }
   &:hover {
-    width: 15rem;
+    width: $uncollapsedWidth;
     background: Theme.$bg2;
     & > .TabButton {
       .icon {
@@ -97,6 +98,9 @@ $iconSize:5rem;
       
     }
   }
+}
+.TabSidebar:hover ~ .PanelViewport {
+  width: calc(100% - $uncollapsedWidth) !important;
 }
 .Indicator {
   position: absolute !important;
@@ -117,6 +121,7 @@ $iconSize:5rem;
   height: 100%;
   position: fixed !important;
   right: 0%;
+  transition: 150ms;
   top: 0%;
 }
 .TabPanel {
