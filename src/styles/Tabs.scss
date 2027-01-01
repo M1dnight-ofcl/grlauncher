@@ -8,7 +8,7 @@ $iconSize:5rem;
   height: 100%;
   width: 100%;
   z-index: 20 !important;
-  background: rgba(Theme.$bg1,.65);
+  background: rgba(Theme.$bg1,.75);
 }
 .TabSidebar {
   display: flex;
@@ -21,6 +21,7 @@ $iconSize:5rem;
   height: 100%;
   width: $iconSize;
   transition: 150ms;
+  z-index: 2 !important;
   transition-timing-function: ease-out;
   border-right: Theme.$border !important;
   .TabButton {
@@ -83,6 +84,7 @@ $iconSize:5rem;
   }
   &:hover {
     width: 15rem;
+    background: Theme.$bg2;
     & > .TabButton {
       .icon {
         background: Theme.$bg3;
@@ -108,58 +110,133 @@ $iconSize:5rem;
   transition-timing-function: ease-in-out;
   background-color: Theme.$accent;
 }
-
 .PanelViewport {
-  box-sizing: border-box;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  width: 100%;
-  min-height: 8rem;
-  border-inline: 1px solid oklch(14.5% 0 0deg);
-  border-block: 1px solid oklch(14.5% 0 0deg);
-
-  @media (prefers-color-scheme: dark) {
-    border-inline: 1px solid white;
-    border-block: 1px solid white;
+  grid-template-columns:minmax(0,1fr);
+  width: calc(100% - $iconSize);
+  height: 100%;
+  position: fixed !important;
+  right: 0%;
+  top: 0%;
+}
+.TabPanel {
+  grid-area: 1 / 1;
+  transition:
+    opacity 175ms ease,
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  &[data-starting-style],&[data-ending-style]{opacity:0;} 
+  &[data-starting-style]{
+    &[data-activation-direction='up']{transform:translateY(-50%);}
+    &[data-activation-direction='down']{transform:translateY(50%);}     
+  } 
+  &[data-ending-style] {
+    &[data-activation-direction='up']{transform:translateY(50%);}
+    &[data-activation-direction='down']{transform:translateY(-50%);}
+  }
+  h1 {
+    font-size: 4rem;
+    color: Theme.$h1;
+    line-height: 1;
   }
 }
-
-.Panel {
-  box-sizing: border-box;
-  grid-area: 1 / 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+$homeHeaderHeight: 30rem;
+$homePadding: 1rem;
+.Home {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  flex-direction: column !important;
   width: 100%;
-  padding: 1rem;
-
   outline: 0;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  text-align: center;
-  color: oklch(14.5% 0 0deg);
-  background-color: white;
-
-  @media (prefers-color-scheme: dark) {
-    color: white;
-    background-color: oklch(14.5% 0 0deg);
-  }
-
-  &:focus-visible {
-    outline: 2px solid oklch(14.5% 0 0deg);
-    outline-offset: -1px;
-    z-index: 1;
-
-    @media (prefers-color-scheme: dark) {
-      outline-color: white;
+  overflow-x: hidden;
+  overflow-y: auto;
+  header {
+    height: $homeHeaderHeight;
+    width: 100%;
+    background: Theme.$bg1;
+    border-bottom: Theme.$border;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    * {
+     z-index: 5; 
+    }
+    .subtitle {
+      color: Theme.$p2;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1;
+      text-shadow: 0 0 1rem Theme.$bg1;
+    }
+    h1 {
+      color: Theme.$h1;
+      font-size: 5rem;
+      font-weight: 600;
+      line-height: 1;
+      text-shadow: 
+        0 0 1rem Theme.$bg1,
+        0 0 2rem rgba(Theme.$bg1,.5);
+    }
+    p {
+      color: Theme.$p2;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1;
+      text-shadow: 0 0 .5rem Theme.$bg1;
+      width: 30rem;
+      text-align: center;
+      margin-top: 1rem;
+      margin-bottom: 3rem;
+    }
+    .fadeIn {
+      height: 100%;
+      width: 100%;
+      position: absolute !important;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
+      background: Theme.$bg1;
+      z-index: 9;
+      pointer-events: none;
+    }
+    .bg {
+      height: 100%;
+      width: 100%;
+      position: absolute !important;
+      top: 50%;
+      left: 50%;
+      opacity: .15s;
+      translate: -50% -50%;
+      opacity: .5;
+      z-index: 1;
+      background-position: center !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+      background-image: url("/header.png");
+    }
+    button {
+      padding: .5rem 5rem;
+      border-radius: 2.5rem;
+      background: Theme.$bg2;
+      font-weight: 500;
+      font-size: 1rem;
+      border: Theme.$border;
+      cursor: pointer;
+      user-select: none;
+      color: Theme.$p3;
+      transition: 350ms;
+      &:hover {
+        background: Theme.$accent;
+        border-color: Theme.$accent;
+        color: Theme.$bg5;
+      }
     }
   }
-
-  &[hidden] {
-    display: none;
-  }
 }
-
-.Paragraph {
-  margin: 0;
+.Settings {
+  padding: 1rem;
 }
