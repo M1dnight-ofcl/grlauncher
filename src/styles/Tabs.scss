@@ -8,8 +8,7 @@ $iconSize:5rem;
   height: 100%;
   width: 100%;
   z-index: 20 !important;
-  background: rgba(Theme.$bg1,.85);
-  backdrop-filter: blur(12px);
+  background: rgba(Theme.$bg1,.65);
 }
 .TabSidebar {
   display: flex;

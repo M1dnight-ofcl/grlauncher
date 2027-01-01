@@ -4,7 +4,7 @@ import { Tabs } from '@base-ui/react/tabs';
 import { Helmet } from "react-helmet";
 import { motion } from 'motion/react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faHome, faHomeAlt } from "@fortawesome/free-solid-svg-icons"
+import { faHomeAlt } from "@fortawesome/free-solid-svg-icons"
 import { Background } from './components/Background';
 const App=({}):ReactElement=>{
   return<>
