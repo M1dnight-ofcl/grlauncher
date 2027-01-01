@@ -27,12 +27,12 @@ const App=({}):ReactElement=>{
           </motion.span>
           <motion.span className='title'>Home</motion.span>
         </Tabs.Tab>
-        {/* <Tabs.Tab className="TabButton" value="play">
+        <Tabs.Tab className="TabButton" value="play">
           <motion.span className='icon'>
             <FontAwesomeIcon className='fai' icon={faPlay} />
           </motion.span>
           <motion.span className='title'>Play</motion.span>
-        </Tabs.Tab> */}
+        </Tabs.Tab>
         <Tabs.Tab className="TabButton" value="settings">
           <motion.span className='icon'>
             <FontAwesomeIcon className='fai' icon={faGear} />
@@ -45,9 +45,9 @@ const App=({}):ReactElement=>{
         <Tabs.Panel className="Home TabPanel" value="home">
           <Homepage/>
         </Tabs.Panel>
-        {/* <Tabs.Panel className="Play TabPanel" value="play">
+        <Tabs.Panel className="Play TabPanel" value="play">
           <motion.h1>Play</motion.h1>
-        </Tabs.Panel> */}
+        </Tabs.Panel>
         <Tabs.Panel className="Settings TabPanel" value="settings">
           <motion.h1>Settings</motion.h1>
         </Tabs.Panel>
