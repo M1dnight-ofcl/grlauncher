@@ -111,11 +111,11 @@ $homePadding: 1rem;
         // translate 100ms,
         // --home-shadow-offset 100ms,
         // --home-shadow-color 350ms;
-      &:active {
-        translate: 0 -.5px !important;
-        // --home-shadow-offset: 1px !important;
-        // --home-shadow-color: #d5d5d5 !important;
-      }
+      // &:active {
+      //   // translate: 0 -.5px !important;
+      //   // --home-shadow-offset: 1px !important;
+      //   // --home-shadow-color: #d5d5d5 !important;
+      // }
       &:hover {
         background: Theme.$accent;
         border-color: Theme.$accent;
