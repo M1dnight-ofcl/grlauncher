@@ -1,6 +1,17 @@
 @use "../Theme.scss";
 $homeHeaderHeight: 30rem;
 $homePadding: 1rem;
+
+@property --home-shadow-offset {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 3px;
+}
+@property --home-shadow-color {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: Theme.$bg4;
+}
 .Home {
   display: flex !important;
   align-items: flex-start !important;
@@ -88,10 +99,27 @@ $homePadding: 1rem;
       cursor: pointer;
       user-select: none;
       color: Theme.$p3;
+      // --home-shadow-offset: 3px;
+      // --home-shadow-color: Theme.$bg4;
+      // box-shadow: 0 var(--home-shadow-offset) 0px var(--home-shadow-color);
+      // translate: 0 -1.5px;
       transition: 350ms;
+      // transition: 
+        // background 350ms,
+        // color 350ms,
+        // border-color 100ms,
+        // translate 100ms,
+        // --home-shadow-offset 100ms,
+        // --home-shadow-color 350ms;
+      &:active {
+        translate: 0 -.5px !important;
+        // --home-shadow-offset: 1px !important;
+        // --home-shadow-color: #d5d5d5 !important;
+      }
       &:hover {
         background: Theme.$accent;
         border-color: Theme.$accent;
+        // --home-shadow-color: #d5d5d5;
         color: Theme.$bg5;
       }
     }
