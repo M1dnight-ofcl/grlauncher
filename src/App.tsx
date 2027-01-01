@@ -26,7 +26,7 @@ const App=({}):ReactElement=>{
           </motion.span>
           <motion.span className='title'>Home</motion.span>
         </Tabs.Tab>
-        <Tabs.Indicator/>
+        <Tabs.Indicator className="Indicator"/>
       </Tabs.List>
       <Tabs.Panel className="TabPanel" value="home">
 

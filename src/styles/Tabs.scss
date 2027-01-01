@@ -8,7 +8,7 @@ $iconSize:5rem;
   height: 100%;
   width: 100%;
   z-index: 20 !important;
-  background: rgba(Theme.$bg1,.75);
+  background: rgba(Theme.$bg1,.85);
   backdrop-filter: blur(12px);
 }
 .TabSidebar {
@@ -27,6 +27,7 @@ $iconSize:5rem;
   .TabButton {
     width: 100%;
     height: $iconSize;
+    background: rgba(Theme.$bg2,.5) !important;
     transition: 250ms;
     transition-timing-function: ease-out;
     border: none;
@@ -97,18 +98,16 @@ $iconSize:5rem;
   }
 }
 .Indicator {
-  box-sizing: border-box;
-  position: absolute;
-  z-index: -1;
-  left: 50%;
-  translate: 50% 0;
+  position: absolute !important;
+  z-index: 2 !important;
+  left: 0;
   top: var(--active-tab-top);
-  height: var(--active-tab-height);
-  height: 100%;
-  transition-property: translate, width;
+  width: 4px !important;
+  height: $iconSize !important;
+  transition-property: top, height;
   transition-duration: 150ms;
   transition-timing-function: ease-in-out;
-  background-color: white;
+  background-color: Theme.$accent;
 }
 
 .PanelViewport {
