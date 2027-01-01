@@ -4,8 +4,9 @@ import { Tabs } from '@base-ui/react/tabs';
 import { Helmet } from "react-helmet";
 import { motion } from 'motion/react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faGear, faHomeAlt } from "@fortawesome/free-solid-svg-icons"
+import { faGear, faHomeAlt, faPlay } from "@fortawesome/free-solid-svg-icons"
 import { Background } from './components/Background';
+import { Homepage } from './components/Homepage';
 const App=({}):ReactElement=>{
   return<>
     <Helmet>
@@ -26,6 +27,12 @@ const App=({}):ReactElement=>{
           </motion.span>
           <motion.span className='title'>Home</motion.span>
         </Tabs.Tab>
+        <Tabs.Tab className="TabButton" value="play">
+          <motion.span className='icon'>
+            <FontAwesomeIcon className='fai' icon={faPlay} />
+          </motion.span>
+          <motion.span className='title'>Play</motion.span>
+        </Tabs.Tab>
         <Tabs.Tab className="TabButton" value="settings">
           <motion.span className='icon'>
             <FontAwesomeIcon className='fai' icon={faGear} />
@@ -36,24 +43,10 @@ const App=({}):ReactElement=>{
       </Tabs.List>
       <motion.div className='PanelViewport'>
         <Tabs.Panel className="Home TabPanel" value="home">
-          <motion.header>
-            <motion.div 
-              transition={{duration:2,delay:.25}}
-              initial={{opacity:1}}
-              animate={{opacity:0}}
-              className='fadeIn'></motion.div>
-            <motion.span className='subtitle'>Gravrust Client</motion.span>
-            <motion.h1>Join pkSmp.org</motion.h1>
-            <motion.p>
-              No rules. No resets. Jump into the anarchy server and leave your mark on the world.
-            </motion.p>
-            <motion.button>Join</motion.button>
-            <motion.div 
-              className='bg' 
-              initial={{filter:'blur(10px)',scale:1.25}}
-              animate={{filter:'blur(0px)',scale:1}}
-              transition={{duration:3,ease:"easeOut"}}></motion.div>
-          </motion.header>
+          <Homepage/>
+        </Tabs.Panel>
+        <Tabs.Panel className="Play TabPanel" value="play">
+          <motion.h1>Play</motion.h1>
         </Tabs.Panel>
         <Tabs.Panel className="Settings TabPanel" value="settings">
           <motion.h1>Settings</motion.h1>
