@@ -3,7 +3,7 @@ export declare namespace grclients{
     clientName:string;
     mcVersionNumber:[number,number,number,];
     clientBuild:number;
-    buildDate:Intl.DateTimeFormat;
+    buildDate:Date;
     isVerified:boolean;
   }
 }
