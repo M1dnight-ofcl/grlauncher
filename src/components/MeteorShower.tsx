@@ -178,8 +178,8 @@ varying float vA;
 void main() {
 gl_Position = vec4(aS.x * 2.0 - 1.0, aS.y * 2.0 - 1.0, 0.0, 1.0);
 float tw = mix(1.0, 0.5 + 0.5 * sin(uTime * (0.6 + aS.w * 2.0) + aS.z * 60.0), uTwinkle);
-gl_PointSize = (0.8 + aS.z * 1.3) * uDpr;
-vA = (0.05 + 0.4 * aS.z * aS.z) * (0.4 + 0.6 * tw) * mix(0.6, 1.0, uDark);
+gl_PointSize = (1.6 + aS.z * 2.6) * uDpr;
+vA = (0.18 + 0.7 * aS.z * aS.z) * (0.4 + 0.6 * tw) * mix(0.6, 1.0, uDark);
 }
 `;
 
@@ -187,7 +187,7 @@ const STAR_FS = `
 precision mediump float;
 uniform vec3 uInk;
 varying float vA;
-void main() { vec2 q = gl_PointCoord - 0.5; float a = vA * smoothstep(0.5, 0.1, length(q)); gl_FragColor = vec4(uInk * a, a); }
+void main() { vec2 q = gl_PointCoord - 0.5; float a = vA * smoothstep(0.42, 0.05, length(q)); gl_FragColor = vec4(uInk * a, a); }
 `;
 
 // Helpers
@@ -348,7 +348,8 @@ export default function MeteorShower({
         buffers.push(buf);
         gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-        return { loc: gl.getAttribLocation(p, name), buf, size };
+        const loc = gl.getAttribLocation(p, name);
+        return { loc, buf, size };
       });
       return { p, uniforms, attribs: list, mode, count, kind };
     };
@@ -484,6 +485,8 @@ export default function MeteorShower({
       draw();
     });
     ro.observe(canvas);
+    const onResize = () => { size(); draw(); };
+    window.addEventListener("resize", onResize);
     const io = new IntersectionObserver((entries) => {
       visible = entries[0].isIntersecting;
       if (visible) start();
@@ -502,6 +505,7 @@ export default function MeteorShower({
     return () => {
       stop();
       ro.disconnect();
+      window.removeEventListener("resize", onResize);
       io.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onLost);
@@ -513,6 +517,9 @@ export default function MeteorShower({
 
   const accent = paletteFor(accentColor, isDark).uAccent.map((v) => Math.round(v * 255)).join(", ");
   const sectionStyle: CSSProperties = {
+    position: "relative",
+    overflow: "hidden",
+    width: "100%",
     backgroundColor: backgroundColor ?? (forced ? (isDark ? defaultMeteorShowerBackgrounds.dark : defaultMeteorShowerBackgrounds.light) : undefined),
     minHeight: typeof minHeight === "number" ? `${minHeight}px` : minHeight,
     height: typeof height === "number" ? `${height}px` : height,
@@ -522,7 +529,7 @@ export default function MeteorShower({
     <section className={`relative isolate flex w-full items-center justify-center overflow-hidden bg-[#fafafa] dark:bg-[#050506] ${className}`} style={sectionStyle}>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
+        style={{ position: "absolute", inset: 0, pointerEvents: "none" }}
         initial={animateIn && !reduceMotion ? { opacity: 0, filter: "blur(4px)" } : false}
         animate={{ opacity: 1, filter: "blur(0px)" }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
@@ -530,8 +537,11 @@ export default function MeteorShower({
         {/* Soft glow in the corner the meteors come from */}
         {showCornerGlow && (
           <div
-            className="absolute h-[900px] w-[900px] rounded-full"
             style={{
+              position: "absolute",
+              height: 900,
+              width: 900,
+              borderRadius: "50%",
               ...(flow === "up" ? { bottom: -380 } : { top: -380 }),
               ...(direction === "right" ? { left: -300 } : { right: -300 }),
               background: `radial-gradient(closest-side, rgba(${accent}, ${isDark ? 0.16 : 0.1}), transparent)`,
@@ -545,18 +555,27 @@ export default function MeteorShower({
             style={{ background: `radial-gradient(ellipse 70% 60% at ${direction === "right" ? "0%" : "100%"} ${flow === "up" ? "100%" : "0%"}, rgba(${accent}, ${isDark ? 0.22 : 0.12}), transparent 70%)` }}
           />
         )}
-        <canvas ref={canvasRef} className="absolute inset-0 block h-full w-full" />
+        <canvas ref={canvasRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", display: "block" }} />
         {showGrain && (
           <div
-            className="absolute inset-0 opacity-[0.35] dark:opacity-[0.22]"
-            style={{ backgroundImage: GRAIN, mixBlendMode: "overlay", opacity: forced ? (isDark ? 0.22 : 0.35) : undefined }}
+            style={{
+              position: "absolute",
+              inset: 0,
+              backgroundImage: GRAIN,
+              mixBlendMode: "overlay",
+              opacity: forced ? (isDark ? 0.22 : 0.35) : 0.35,
+            }}
           />
         )}
         {showVeil && (
           <>
             <div
-              className={forced ? (isDark ? "hidden" : "absolute inset-0") : "absolute inset-0 dark:hidden"}
-              style={{ background: "radial-gradient(ellipse 34% 30% at 50% 50%, rgba(250,250,250,0.6), transparent 100%)" }}
+              style={{
+                position: "absolute",
+                inset: 0,
+                display: forced ? (isDark ? "none" : "block") : "block",
+                background: "radial-gradient(ellipse 34% 30% at 50% 50%, rgba(250,250,250,0.6), transparent 100%)",
+              }}
             />
             <div
               className={forced ? (isDark ? "absolute inset-0" : "hidden") : "absolute inset-0 hidden dark:block"}

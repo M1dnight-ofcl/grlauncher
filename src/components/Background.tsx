@@ -1,6 +1,7 @@
 import "../styles/Background.scss";
 import { type ReactElement } from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
+let backgroundIntroPlayed=false;
 import { motion } from 'motion/react';
 import { useAtom } from "jotai";
 import { backgroundAtom, accentColorAtom } from "../store";
@@ -9,6 +10,9 @@ export const Background=({}):ReactElement=>{
   const[bg]=useAtom(backgroundAtom);
   const[accent,setAccent]=useAtom(accentColorAtom);
   const[displayUrl,setDisplayUrl]=useState<string>("");
+  const[bgInitial]=useState(()=>backgroundIntroPlayed?false:{opacity:0,scale:1.35,filter:"blur(2rem)"});
+  const[meteorAnimateIn]=useState(()=>!backgroundIntroPlayed);
+  useLayoutEffect(()=>{backgroundIntroPlayed=true;},[]);
   useEffect(()=>{
     let url="";
     let revoke="";
@@ -39,7 +43,7 @@ export const Background=({}):ReactElement=>{
   },[bg,setAccent]);
   return<motion.div 
     transition={{duration:3,delay:.15}}
-    initial={{opacity:0,scale:1.35,filter:"blur(2rem)"}}
+    initial={bgInitial}
     animate={{opacity:1,scale:1,filter:"blur(0)"}}
     className="background">
       {displayUrl&&<div aria-hidden="true" style={{
@@ -53,14 +57,15 @@ export const Background=({}):ReactElement=>{
           accentColor={accent}
           theme="dark"
           backgroundColor="transparent"
-          height="100%"
+          height="100vh"
           minHeight={0}
-          meteorCount={700}
-          starCount={800}
-          brightness={1.8}
-          tailLength={0.7}
-          meteorSize={1.4}
-          showCornerGlow={true}/>
+          meteorCount={50}
+          starCount={1200}
+          brightness={1}
+          tailLength={1}
+          meteorSize={0.6}
+          showCornerGlow={true}
+          animateIn={meteorAnimateIn}/>
       </div>
   </motion.div>;
 };

@@ -1,4 +1,4 @@
-import { type ReactElement, useState } from 'react';
+import { type ReactElement, useState, useLayoutEffect } from 'react';
 import "./App.scss";
 import { Tabs } from '@base-ui/react/tabs';
 import { Helmet } from "react-helmet";
@@ -8,9 +8,12 @@ import { faGear, faList, faPlay } from "@fortawesome/free-solid-svg-icons"
 import { Background } from './components/Background';
 import { Homepage } from './components/Homepage';
 let sidebarIntroPlayed=false;
+let panelViewportIntroPlayed=false;
 const panelSfx={duration:.15,delay:.3};
 const App=({}):ReactElement=>{
-  const[sidebarInitial]=useState(()=>{if(sidebarIntroPlayed)return false;sidebarIntroPlayed=true;return{x:"-100%",opacity:0,filter:"blur(1rem)"};});
+  const[sidebarInitial]=useState(()=>sidebarIntroPlayed?false:{x:"-100%",opacity:0,filter:"blur(1rem)"});
+  const[panelInitial]=useState(()=>panelViewportIntroPlayed?false:{x:"100%",opacity:0,filter:"blur(1rem)"});
+  useLayoutEffect(()=>{sidebarIntroPlayed=true;panelViewportIntroPlayed=true;},[]);
   return<>
     <Helmet>
       <meta charSet="utf-8"/>
@@ -52,7 +55,7 @@ const App=({}):ReactElement=>{
       <motion.div 
         className='PanelViewport'
         transition={panelSfx}
-        initial={{x:"100%",opacity:0,filter:"blur(1rem)"}}
+        initial={panelInitial}
         animate={{x:0,opacity:1,filter:"blur(0)"}}>
           <Tabs.Panel className="Home TabPanel" value="home">
             <Homepage/>

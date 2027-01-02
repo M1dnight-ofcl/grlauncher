@@ -1,8 +1,9 @@
-import { type ReactElement, useState } from 'react';
+import { type ReactElement, useState, useLayoutEffect } from 'react';
 import { motion } from 'motion/react';
 let homepageIntroPlayed=false;
 export const Homepage=({}):ReactElement=>{
-  const [intro]=useState(()=>{if(homepageIntroPlayed)return false;homepageIntroPlayed=true;return true;});
+  const [intro]=useState(()=>homepageIntroPlayed?false:true);
+  useLayoutEffect(()=>{homepageIntroPlayed=true;},[]);
   return<>
     <motion.header>
       <motion.div
