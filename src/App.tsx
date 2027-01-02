@@ -44,7 +44,8 @@ const App=({}):ReactElement=>{
           </motion.span>
           <motion.span className='title'>Versions</motion.span>
         </Tabs.Tab>
-        <Tabs.Tab className="TabButton" value="settings">
+        <motion.div className="sbspacer"></motion.div>
+        <Tabs.Tab className="Bottom TabButton" value="settings">
           <motion.span className='icon'>
             <FontAwesomeIcon className='fai' icon={faGear} />
           </motion.span>

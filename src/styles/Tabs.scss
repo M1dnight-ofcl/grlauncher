@@ -25,6 +25,7 @@ $uncollapsedWidth:15rem;
   z-index: 2 !important;
   transition-timing-function: ease-out;
   border-right: Theme.$border !important;
+  .sbspacer{flex-grow:1;}
   .TabButton {
     width: 100%;
     height: $iconSize;
@@ -34,6 +35,10 @@ $uncollapsedWidth:15rem;
     border: none;
     background: none;
     border-bottom: Theme.$border !important;
+    &.Bottom {
+      border-bottom: none !important;
+      border-top: Theme.$border !important;
+    }
     &:hover{
       background: Theme.$bg2;
       filter: brightness(125%);
