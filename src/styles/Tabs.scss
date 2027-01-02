@@ -9,7 +9,7 @@ $uncollapsedWidth:15rem;
   height: 100%;
   width: 100%;
   z-index: 20 !important;
-  background: rgba(Theme.$bg1,.85);
+  background: rgba(Theme.$bg1,.9);
 }
 .TabSidebar {
   display: flex;
@@ -143,10 +143,4 @@ $uncollapsedWidth:15rem;
     color: Theme.$h1;
     line-height: 1;
   }
-}
-.Settings {
-  padding: 1rem;
-}
-.Play {
-  padding: 1rem;
 }

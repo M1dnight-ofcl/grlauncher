@@ -1,2 +1,9 @@
 @use "./styles/Tabs";
 @use "./styles/Homepage";
+
+.TabPanel.Settings {
+  padding: 1rem;
+}
+.TabPanel.Versions {
+  padding: 1rem;
+}

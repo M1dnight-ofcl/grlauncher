@@ -37,21 +37,30 @@ export const Background=({}):ReactElement=>{
     };
     return()=>{if(revoke) URL.revokeObjectURL(revoke);};
   },[bg,setAccent]);
-  return<motion.div className="background">
-    {displayUrl&&<div aria-hidden="true" style={{position:"absolute",inset:0,backgroundImage:`url("${displayUrl}")`,backgroundSize:"cover",backgroundPosition:"center",backgroundRepeat:"no-repeat",filter:"blur(12px)",transform:"scale(1.1)"}}/>}
-    <div style={{position:"absolute",inset:0}}>
-      <MeteorShower 
-        accentColor={accent}
-        theme="dark"
-        backgroundColor="transparent"
-        height="100%"
-        minHeight={0}
-        meteorCount={700}
-        starCount={800}
-        brightness={1.8}
-        tailLength={0.7}
-        meteorSize={1.4}
-        showCornerGlow={true}/>
-    </div>
+  return<motion.div 
+    transition={{duration:3,delay:.15}}
+    initial={{opacity:0,scale:1.35,filter:"blur(2rem)"}}
+    animate={{opacity:1,scale:1,filter:"blur(0)"}}
+    className="background">
+      {displayUrl&&<div aria-hidden="true" style={{
+        position:"absolute",
+        inset:0,
+        backgroundImage:`url("${displayUrl}")`,
+        filter:"blur(12px)",
+        transform:"scale(1.1)"}}/>}
+      <div style={{position:"absolute",inset:0}}>
+        <MeteorShower 
+          accentColor={accent}
+          theme="dark"
+          backgroundColor="transparent"
+          height="100%"
+          minHeight={0}
+          meteorCount={700}
+          starCount={800}
+          brightness={1.8}
+          tailLength={0.7}
+          meteorSize={1.4}
+          showCornerGlow={true}/>
+      </div>
   </motion.div>;
 };

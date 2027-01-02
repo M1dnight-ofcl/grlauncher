@@ -4,7 +4,7 @@ import { Tabs } from '@base-ui/react/tabs';
 import { Helmet } from "react-helmet";
 import { motion } from 'motion/react';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
-import { faGear, faHomeAlt, faPlay } from "@fortawesome/free-solid-svg-icons"
+import { faGear, faHomeAlt, faList, faPlay } from "@fortawesome/free-solid-svg-icons"
 import { Background } from './components/Background';
 import { Homepage } from './components/Homepage';
 const App=({}):ReactElement=>{
@@ -23,15 +23,15 @@ const App=({}):ReactElement=>{
         </motion.div>
         <Tabs.Tab className="TabButton" value="home">
           <motion.span className='icon'>
-            <FontAwesomeIcon className='fai' icon={faHomeAlt} />
+            <FontAwesomeIcon className='fai' icon={faPlay} />
           </motion.span>
           <motion.span className='title'>Home</motion.span>
         </Tabs.Tab>
-        <Tabs.Tab className="TabButton" value="play">
+        <Tabs.Tab className="TabButton" value="versions">
           <motion.span className='icon'>
-            <FontAwesomeIcon className='fai' icon={faPlay} />
+            <FontAwesomeIcon className='fai' icon={faList} />
           </motion.span>
-          <motion.span className='title'>Play</motion.span>
+          <motion.span className='title'>Versions</motion.span>
         </Tabs.Tab>
         <Tabs.Tab className="TabButton" value="settings">
           <motion.span className='icon'>
@@ -45,8 +45,8 @@ const App=({}):ReactElement=>{
         <Tabs.Panel className="Home TabPanel" value="home">
           <Homepage/>
         </Tabs.Panel>
-        <Tabs.Panel className="Play TabPanel" value="play">
-          <motion.h1>Play</motion.h1>
+        <Tabs.Panel className="Versions TabPanel" value="versions">
+          <motion.h1>Versions</motion.h1>
         </Tabs.Panel>
         <Tabs.Panel className="Settings TabPanel" value="settings">
           <motion.h1>Settings</motion.h1>

@@ -1,7 +1,6 @@
 @use "../Theme.scss";
-$homeHeaderHeight: 30rem;
+$homeHeaderHeight: 35rem;
 $homePadding: 1rem;
-
 @property --home-shadow-offset {
   syntax: "<length>";
   inherits: false;

@@ -9,11 +9,11 @@ export const Homepage=({}):ReactElement=>{
         animate={{opacity:0}}
         className='fadeIn'></motion.div>
       <motion.span className='subtitle'>Gravrust Client</motion.span>
-      <motion.h1>Join pkSmp.org</motion.h1>
+      <motion.h1>Play pkSmp.org</motion.h1>
       <motion.p>
         No rules. No resets. Jump into the anarchy server and leave your mark on the world.
       </motion.p>
-      <motion.button>Join</motion.button>
+      <motion.button>Play</motion.button>
       <motion.div 
         className='bg' 
         initial={{filter:'blur(10px)',scale:1.25}}
