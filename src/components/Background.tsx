@@ -6,6 +6,8 @@ import { motion } from 'motion/react';
 import { useAtom } from "jotai";
 import { backgroundAtom, accentColorAtom } from "../store";
 import MeteorShower from './MeteorShower';
+import WarpedBackground from './WarpedBackground';
+import Noise from './Noise';
 export const Background=({}):ReactElement=>{
   const[bg]=useAtom(backgroundAtom);
   const[accent,setAccent]=useAtom(accentColorAtom);
@@ -46,12 +48,20 @@ export const Background=({}):ReactElement=>{
     initial={bgInitial}
     animate={{opacity:1,scale:1,filter:"blur(0)"}}
     className="background">
-      {displayUrl&&<div aria-hidden="true" style={{
-        position:"absolute",
-        inset:0,
-        backgroundImage:`url("${displayUrl}")`,
-        filter:"blur(12px)",
-        transform:"scale(1.1)"}}/>}
+      {displayUrl&&<div aria-hidden="true" style={{position:"absolute",inset:0,overflow:"hidden"}}>
+        <WarpedBackground src={displayUrl}/>
+        <Noise 
+          opacity={.25}
+          size={1} 
+          fps={24} 
+          blendMode="overlay" 
+          contrast={.6} 
+          colored={false} 
+          dust={0} 
+          scratches={0} 
+          scanlines={0} 
+          flicker={0}/>
+      </div>}
       <div style={{position:"absolute",inset:0}}>
         <MeteorShower 
           accentColor={accent}
